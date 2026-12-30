@@ -6,12 +6,25 @@ W,H,F=1080,1920,30
 def font(sz):
     p=subprocess.run(["fc-match","-f","%{file}","Lora"],capture_output=True,text=True).stdout
     return ImageFont.truetype(p,sz)
+# Approved pronunciations (espeak-style phonemes). "banana" is a stand-in that is swapped after phonemizing.
+LEX={"Tasawwuf":"təsˈʌvvʊf"}
+def speak(k,text):
+    import re
+    hits=[]
+    for w,p in LEX.items():
+        text,n=re.subn(rf"\b{w}\b","banana",text,flags=re.I);hits+=[p]*n
+    ph=k.tokenizer.phonemize(text,"en-us")
+    for p in hits:
+        assert "bɐnˈænə" in ph,ph
+        ph=ph.replace("bɐnˈænə",p,1)
+    print(ph) if hits else None
+    return k.create(ph,voice=ep["voice"],speed=ep["speed"],is_phonemes=True)
 wav=ep["slug"]+".wav";tj=ep["slug"]+".times.json"
 if not os.path.exists(tj):
     k=Kokoro("kokoro.onnx","voices.bin");out=[np.zeros(int(24000*.5))];t=.5;T=[]
     for s in ep["segments"]:
         say=(s[2] if len(s)>2 and s[2] else s[0]).replace("\n"," ")
-        a,sr=k.create(say,voice=ep["voice"],speed=ep["speed"],lang="en-us")
+        a,sr=speak(k,say)
         d=len(a)/sr;T.append([t,t+d]);out+=[a,np.zeros(int(sr*s[1]))];t+=d+s[1]
     a=np.concatenate(out);sf.write(wav,a/np.abs(a).max()*.85,24000);json.dump([T,len(a)/24000+1.5],open(tj,"w"))
 T,D=json.load(open(tj));N=int(D*F);print("duration",round(D,1))
