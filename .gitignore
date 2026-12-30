@@ -1,0 +1,6 @@
+kokoro.onnx
+voices.bin
+*.wav
+*.times.json
+tmp.mp4
+__pycache__/
