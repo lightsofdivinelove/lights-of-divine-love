@@ -21,12 +21,18 @@ def speak(k,text):
     return k.create(ph,voice=ep["voice"],speed=ep["speed"],is_phonemes=True)
 wav=ep["slug"]+".wav";tj=ep["slug"]+".times.json"
 if not os.path.exists(tj):
-    k=Kokoro("kokoro.onnx","voices.bin");out=[np.zeros(int(24000*.5))];t=.5;T=[]
+    k=Kokoro("kokoro.onnx","voices.bin");out=[np.zeros(int(24000*.2))];t=.2;T=[]
     for s in ep["segments"]:
         say=(s[2] if len(s)>2 and s[2] else s[0]).replace("\n"," ")
         a,sr=speak(k,say)
         d=len(a)/sr;T.append([t,t+d]);out+=[a,np.zeros(int(sr*s[1]))];t+=d+s[1]
-    a=np.concatenate(out);sf.write(wav,a/np.abs(a).max()*.85,24000);json.dump([T,len(a)/24000+1.5],open(tj,"w"))
+    a=np.concatenate(out+[np.zeros(int(24000*1.5))])
+    if ep.get("music","hijaz"):
+        import music
+        v=np.sqrt((a[np.abs(a)>.02]**2).mean())
+        env=np.convolve(np.abs(a)>.02,np.ones(9600)/9600,"same")
+        a=a+music.make(len(a)/24000,ep.get("music_seed",1),ep.get("music","hijaz"))*v*.17*(1.35-.45*np.clip(env*2,0,1))
+    sf.write(wav,a/np.abs(a).max()*.85,24000);json.dump([T,len(a)/24000],open(tj,"w"))
 T,D=json.load(open(tj));N=int(D*F);print("duration",round(D,1))
 GOLD=(232,190,104);CR=(250,243,226)
 def poly(c,r,n,rot):return [(c+r*math.cos(rot+2*math.pi*i/n),c+r*math.sin(rot+2*math.pi*i/n)) for i in range(n)]
@@ -84,7 +90,7 @@ def frame(i):
         nx=[x for x,_ in T if x>a];e=nx[0] if nx else D-.6
         o=min(sm((t-a+.12)/.3),1-sm((t-e+.3)/.25))
         if o>0:im.paste(c,(0,0),c.getchannel("A").point(lambda q:int(q*o)))
-    f=min(sm(t/.4),sm((D-t)/.6))
+    f=min(sm(.4+t/.15),sm((D-t)/.6))
     return im if f>=1 else Image.blend(Image.new("RGB",(W,H)),im,f)
 if preview:
     ts=[T[1][0]+1,T[6][0]+1,T[7][0]+1,T[-1][0]+.8]
