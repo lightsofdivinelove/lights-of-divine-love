@@ -1,0 +1,22 @@
+# Topics (in order). Suggested references must still be checked.
+- [x] Why Do We Feel Empty? (Quran 13:28)
+- [ ] Solitude in the Crowd: the Naqshbandi idea of khalwat dar anjuman (Quran 24:37)
+- [ ] Your Phone and Your Heart (Quran 63:9)
+- [ ] Envy in the Age of Instagram (Quran 4:32)
+- [ ] A Nightly Self-Check: muhasaba (Quran 59:18)
+- [ ] Service as a Path to God: the Chishti way (Quran 76:8-9)
+- [ ] Curing Arrogance (Quran 31:18)
+- [ ] Awareness in Every Breath: the Naqshbandi idea of hosh dar dam
+- [ ] Doing Good for Likes: riya (Quran 107:4-6)
+- [ ] The Power of Adab: the Suhrawardi emphasis on courtesy
+- [ ] When You Are Angry (Quran 3:134)
+- [ ] What Is Dhikr? (Quran 33:41)
+- [ ] Gratitude When You Want More (Quran 14:7)
+- [ ] Patience in a World of Instant Everything (Quran 2:153)
+- [ ] Letting Go of Control: tawakkul (Quran 65:3)
+- [ ] When You Think You Are Too Far Gone (Quran 39:53)
+- [ ] Closer Than You Think (Quran 50:16)
+- [ ] The Work No One Sees: purifying the self (Quran 91:9-10)
+- [ ] Sincerity: Who Are You Doing It For? (Quran 98:5)
+- [ ] Walking Gently on the Earth (Quran 25:63)
+When the list runs out, add new ones in the same spirit.

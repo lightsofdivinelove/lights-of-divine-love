@@ -46,8 +46,12 @@ def ring(kind):
 R=[ring(0),ring(1)]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 v=yy/H;g=np.exp(-(((xx-W/2)/520)**2+((yy-820)/620)**2))
-night=np.array([7,14,30],np.float32);night2=np.array([14,32,52],np.float32)
-dawn=np.array([8,40,38],np.float32);dawn2=np.array([116,74,30],np.float32)
+PAL={ # start-top, start-bottom, end-top, end-bottom
+"dawn":[(7,14,30),(14,32,52),(8,40,38),(116,74,30)],
+"garden":[(6,20,24),(10,38,40),(12,52,40),(70,92,44)],
+"dusk":[(22,14,36),(44,24,52),(48,26,48),(128,66,44)],
+"ocean":[(5,14,34),(8,34,60),(8,46,66),(36,104,108)]}
+night,night2,dawn,dawn2=[np.array(c,np.float32) for c in PAL[ep.get("palette","dawn")]]
 A=(night*(1-v[...,None])+night2*v[...,None]+g[...,None]*np.array([8,14,26]))
 B=(dawn*(1-v[...,None])+dawn2*v[...,None]**2+g[...,None]*np.array([52,40,16]))
 rng=np.random.default_rng(3);n=rng.normal(0,1.6,(H,W,1)).astype(np.float32)
